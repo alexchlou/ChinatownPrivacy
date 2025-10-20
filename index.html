@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contextual Privacy in Chinatowns: Walls of Shame Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .state {
+            stroke: #ffffff;
+            stroke-width: 1px;
+            transition: fill 0.2s ease-in-out, filter 0.2s ease-in-out;
+        }
+        .state-hover {
+            filter: brightness(1.2);
+        }
+        .chinatown-dot {
+            stroke: #4A5568;
+            pointer-events: none;
+        }
+        #info-bar {
+            transition: background-color 0.3s ease-in-out;
+        }
+        .info-card {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 1;
+        }
+        .info-card strong {
+            color: #334155;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
+                Contextual Privacy in Chinatowns: 
+                <span class="block text-xl md:text-2xl font-medium text-slate-600 mt-1">Shoplifting Walls of Shame in Chinese Stores and the Contextual Integrity Explanation</span>
+            </h1>
+            <p class="mt-4 text-base text-slate-600 max-w-4xl mx-auto text-justify">
+                This project examines the practice of creating "walls of shame" for alleged shoplifters in Chinese stores through the lens of privacy. By mapping the legal risks of this practice across the U.S. and overlaying the locations of major Chinatowns, this research explores how community norms and legal frameworks interact. The map serves as a tool to visualize how privacy expectations can shift depending on the social context, a concept explained by the theory of Contextual Integrity.
+            </p>
+            <h2 class="mt-4 text-xl md:text-2xl font-semibold text-slate-700">Legal Risk & U.S. Chinatowns Map</h2>
+            <p class="mt-3 text-slate-600 max-w-3xl mx-auto">
+            <span class="font-semibold text-sky-600">Hover over a state to see its legal risk and list of Chinatowns.</span>
+            </p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Map and Legend -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Map Container -->
+                <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 border border-slate-200">
+                     <div id="map-container" class="w-full h-auto overflow-hidden relative rounded-lg">
+                        <svg id="us-map" class="w-full h-full"></svg>
+                    </div>
+                </div>
+
+                <!-- Legend Container -->
+                <div id="legend" class="bg-white rounded-xl shadow-lg p-6 border border-slate-200">
+                     <h3 class="text-xl font-semibold mb-4 text-slate-800">Risk Level Index</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                        <div class="flex items-start space-x-3">
+                            <div class="legend-color flex-shrink-0 mt-1" style="background-color: #EF4444;"></div>
+                            <div>
+                                <p class="font-medium text-slate-900">Tier 1 - Extreme Risk</p>
+                                <p class="text-sm text-slate-500">State constitutional privacy rights that extend to private actions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="legend-color flex-shrink-0 mt-1" style="background-color: #F97316;"></div>
+                            <div>
+                                <p class="font-medium text-slate-900">Tier 2 - Significant Risk</p>
+                                <p class="text-sm text-slate-500">Recognizes common law invasion of privacy torts.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="legend-color flex-shrink-0 mt-1" style="background-color: #EAB308;"></div>
+                            <div>
+                                <p class="font-medium text-slate-900">Tier 4 - Potential Risk</p>
+                                 <p class="text-sm text-slate-500">Ambiguous privacy rights or rights limited to government action.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="legend-color flex-shrink-0 mt-1" style="background-color: #22C55E;"></div>
+                            <div>
+                                <p class="font-medium text-slate-900">Tier 3 - Low Risk</p>
+                                <p class="text-sm text-slate-500">Narrow, statute-based privacy protections.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 mt-1 w-5 h-5 flex items-center justify-center">
+                                <svg class="w-4 h-4" viewBox="0 0 10 10">
+                                    <circle cx="5" cy="5" r="4.5" fill="#FFFFFF" stroke="#4A5568" stroke-width="1"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-900">Major Chinatown</p>
+                                <p class="text-sm text-slate-500">Indicated by white dots on the map.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Information Bar -->
+            <div class="lg:col-span-1">
+                <div id="info-bar" class="bg-white rounded-xl shadow-lg p-6 border border-slate-200 h-full sticky top-8">
+                    <div id="info-content" class="h-full overflow-y-auto">
+                        <!-- Content will be injected by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+         <footer class="text-center mt-8 text-sm text-slate-500">
+            <p>Data Source: Comprehensive Analysis of the Legal, Ethical, and Social Impacts of Merchant "Walls of Shame". Chinatown data from user-provided file.</p>
+            <p>This map is for informational and research purposes only and does not constitute legal advice.</p>
+        </footer>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson@3"></script>
+    <script>
+        // --- Data Definitions ---
+        const riskData = { 'CA': { level: 1, name: 'California' }, 'MT': { level: 1, name: 'Montana' }, 'AK': { level: 1, name: 'Alaska' }, 'AZ': { level: 1, name: 'Arizona' }, 'HI': { level: 1, name: 'Hawaii' }, 'IL': { level: 1, name: 'Illinois' }, 'LA': { level: 1, name: 'Louisiana' }, 'SC': { level: 1, name: 'South Carolina' }, 'WA': { level: 1, name: 'Washington' }, 'NY': { level: 3, name: 'New York' }, 'FL': { level: 4, name: 'Florida' }, 'GA': {level: 2, name: 'Georgia'}, 'MD': {level: 2, name: 'Maryland'}, 'PA': {level: 2, name: 'Pennsylvania'}, 'TX': {level: 2, name: 'Texas'}, 'NV': {level: 2, name: 'Nevada'}, 'OR': {level: 2, name: 'Oregon'}, 'MA': {level: 2, name: 'Massachusetts'}};
+        
+        const caseData = [
+            {"Case_ID":"WOS-0001","Store_Name":"Dollar Variety","City":"Philadelphia","State":"PA","Brief_Description":"Front window display with photos of alleged shoplifters holding stolen items. Manager offered choice between jail or the wall.","Source_URL_Primary":"https://www.inquirer.com/philly/columnists/ronnie_polaneczky/black-friday-shoplifting-ucla-liangelo-ball-shame-wall-20171122.html"},
+            {"Case_ID":"WOS-0002","Store_Name":"Darby Mart","City":"Hilliard","State":"OH","Brief_Description":"\"Wall of Shame with mugshots and an \"innocent until proven guilty\" disclaimer near front door. Photos are removed if subjects apologize or return items.\"","Source_URL_Primary":"https://abc6onyourside.com/on-your-side/caught-in-the-act/suspected-shoplifters-inducted-into-stores-wall-of-shame"},
+            {"Case_ID":"WOS-0003","Store_Name":"Kitson on Robertson","City":"Los Angeles","State":"CA","Brief_Description":"Large, mugshot-style posters of alleged shoplifters displayed prominently on store windows. The store also posts videos to social media.","Source_URL_Primary":"https://www.foxla.com/news/california-store-shoplifting-wall-of-shame"},
+            {"Case_ID":"WOS-0004","Store_Name":"Liberty & Vine Country Store","City":"Billings","State":"MT","Brief_Description":"Bulletin board displays names and photos of alleged shoplifters. Owner threatens social media posting and shares info with other local businesses.","Source_URL_Primary":"https://www.ktvq.com/news/crime-watch/shoplifting-wall-of-shame-unveiled-at-billings-business"},
+            {"Case_ID":"WOS-0005","Store_Name":"Fresh Garden","City":"Brooklyn","State":"NY","Brief_Description":"Store posts photos from security cameras to an online \"Hall of Shame\" and uses in-store signs to warn potential thieves of the practice.","Source_URL_Primary":"https://www.brooklynpaper.com/facecrook-fort-greene-grocer-posts-photos-of-alleged-shoplifters-online/"},
+            {"Case_ID":"WOS-0006","Store_Name":"Foodtown","City":"Bayside","State":"NY","Brief_Description":"Photos of alleged shoplifters posted on a board at the front of the store, a practice started around 2022 due to a spike in food theft.","Source_URL_Primary":"https://qns.com/2024/09/rising-food-theft-bayside-supermarkets/"},
+            {"Case_ID":"WOS-0007","Store_Name":"Chang Jiang Supermarket (长江超市)","City":"Flushing","State":"NY","Brief_Description":"Practice involves photographing alleged shoplifters (sometimes holding stolen items) and threatening public display unless a fine of ~$400 is paid on the spot.","Source_URL_Primary":"https://www.voachinese.com/a/article-20110629-supermarkets-treatment-shoplifters-cause-controversy-97424559/503983.html"},
+            {"Case_ID":"WOS-0008","Store_Name":"Staten Island Mall","City":"Staten Island","State":"NY","Brief_Description":"As a holiday-season initiative, mall authorities displayed mugshots of five CONVICTED shoplifters on a loop on digital advertising kiosks throughout the mall.","Source_URL_Primary":"https://gothamist.com/news/watch-the-grooviest-shoplifter-shame-video-of-the-season"},
+            {"Case_ID":"WOS-0009","Store_Name":"Dan's Belltown Market / Belltown Market","City":"Seattle","State":"WA","Brief_Description":"In-store \"Wall of Shame\" with photos of alleged shoplifters, which sparked online debate about its appropriateness and potential for racial bias.","Source_URL_Primary":"https://www.reddit.com/r/Seattle/comments/xovut/shoplifter_wall_of_shame_in_belltown_glorious/"},
+            {"Case_ID":"WOS-0010","Store_Name":"Greene-Ville Garden","City":"Brooklyn","State":"NY","Brief_Description":"This store, part of the same family-owned operation as Fresh Garden (WOS-0005), participated in the online \"Hall of Shame\" practice.","Source_URL_Primary":"https://www.brooklynpaper.com/facecrook-fort-greene-grocer-posts-photos-of-alleged-shoplifters-online/"},
+            {"Case_ID":"WOS-0011","Store_Name":"Elm Pharmacy and Wellness","City":"New York","State":"NY","Brief_Description":"Owner posted photos of alleged shoplifters labeled \"thief\" on the store's front door and window to deter theft. Also maintains an internal wall.","Source_URL_Primary":"https://www.fox5ny.com/news/greenwich-village-store-posts-photos-of-alleged-shoplifters-to-discourage-further-theft"},
+            {"Case_ID":"WOS-0012","Store_Name":"Zion Market","City":"Irvine","State":"CA","Brief_Description":"A customer review describes a shoplifter \"Wall of Shame\" on display at the entrance, featuring flyers with CCTV frames of alleged culprits.","Source_URL_Primary":"https://www.postcard.inc/places/zion-market-irvine-eYA-s7nuFo8"},
+            {"Case_ID":"WOS-0013","Store_Name":"Unnamed Grocery Store(s)","City":"Queens","State":"NY","Brief_Description":"Stock photos depict a bulletin board in a Queens grocery store with CCTV images of alleged shoplifters, confirming the general practice in the borough.","Source_URL_Primary":"https://www.gettyimages.com/detail/news-photo/wall-of-shame-pictures-of-alleged-shoplifters-posted-on-news-photo/1558732028"},
+            {"Case_ID":"WOS-0014","Store_Name":"Unnamed Store(s)","City":"New York","State":"NY","Brief_Description":"A \"handful of stores\" in the neighborhood reportedly \"plaster their entrances with photos of accosted shoplifters,\" often making them pose with stolen items.","Source_URL_Primary":"https://the-haul.ghost.io/under-pressure/"},
+            {"Case_ID":"WOS-0015","Store_Name":"A & N Food Market","City":"Flushing","State":"NY","Brief_Description":"Store photographs alleged shoplifters and threatens to post photos publicly unless a fine is paid on the spot. Likely part of the same trend as WOS-0007.","Source_URL_Primary":"https://blog.angryasianman.com/2010/06/chinese-market-justice.html?m=1"},
+            {"Case_ID":"WOS-0016","Store_Name":"Tupelo Ace Hardware","City":"Tupelo","State":"MS","Brief_Description":"Office wall with photos and descriptions of known shoplifters displayed for employees to see, not for public view.","Source_URL_Primary":"http://d-ddaily.com/mobileversion/DailyMobile01-13-25.htm"},
+            {"Case_ID":"WOS-0017","Store_Name":"Exxon Rayyan","City":"Dallas","State":"TX","Brief_Description":"Owner created a \"Wall of Shame\" on the front window displaying photos of people caught stealing on surveillance cameras.","Source_URL_Primary":"https://www.nbcdfw.com/news/local/store-owner-posts-wall-of-shame/88747/"},
+            {"Case_ID":"WOS-0018","Store_Name":"Khim's Millennium Market","City":"Brooklyn","State":"NY","Brief_Description":"To combat rampant theft, the owner began posting surveillance photos of alleged shoplifters on the store's front windows.","Source_URL_Primary":"https://www.brooklynpaper.com/to-stop-shoplifters-wburg-store-tries-public-humiliation-2/"}
+        ];
+        
+        const chinatownData = [
+            { name: "Chinatown (Manhattan)", city: "New York", state: "NY", core_location: "Mott St & Canal St", zip_codes: "10013; 10002", note: "Historic core around Mott/Canal and Columbus Park.", coordinates: [-73.9970, 40.7158] },
+            { name: "Flushing Chinatown", city: "Queens, New York", state: "NY", core_location: "Main St & Roosevelt Ave", zip_codes: "11354; 11355", note: "Downtown Flushing around LIRR/7 train hub.", coordinates: [-73.8300, 40.7597] },
+            { name: "Sunset Park Chinatown (8th Ave)", city: "Brooklyn, New York", state: "NY", core_location: "8th Ave & 60th St", zip_codes: "11220", note: "8th Ave corridor 42nd–68th St.", coordinates: [-74.0090, 40.6358] },
+            { name: "Bensonhurst Chinatown (86th St)", city: "Brooklyn, New York", state: "NY", core_location: "86th St & Bay Pkwy", zip_codes: "11214", note: "86th St corridor.", coordinates: [-73.9960, 40.6080] },
+            { name: "Elmhurst Chinatown", city: "Queens, New York", state: "NY", core_location: "Broadway & Whitney Ave", zip_codes: "11373", note: "Broadway–Whitney area around Elmhurst Ave station.", coordinates: [-73.8762, 40.7436] },
+            { name: "Avenue U Chinatown", city: "Brooklyn, New York", state: "NY", core_location: "Avenue U & E 16th St", zip_codes: "11223", note: "Avenue U corridor (Little Hong Kong/Guangdong).", coordinates: [-73.9550, 40.5950] },
+            { name: "Chinatown (San Francisco)", city: "San Francisco", state: "CA", core_location: "Grant Ave & Bush St", zip_codes: "94108; 94133", note: "Grant/Stockton between Bush and Broadway.", coordinates: [-122.4075, 37.7913] },
+            { name: "Chinatown (Oakland)", city: "Oakland", state: "CA", core_location: "9th St & Webster St", zip_codes: "94607", note: "Downtown Oakland south of 12th St.", coordinates: [-122.2711, 37.8005] },
+            { name: "Chinatown (Los Angeles)", city: "Los Angeles", state: "CA", core_location: "943 N Broadway (Central Plaza)", zip_codes: "90012", note: "Central Plaza and N Broadway corridor.", coordinates: [-118.2384, 34.0628] },
+            { name: "Chinatown (Stockton)", city: "Stockton", state: "CA", core_location: "Washington St & S El Dorado St", zip_codes: "95202; 95203", note: "Historic Chinatown north of the Crosstown Fwy.", coordinates: [-121.2907, 37.9530] },
+            { name: "Chinatown (Portland)", city: "Portland", state: "OR", core_location: "NW 4th Ave & W Burnside St", zip_codes: "97209", note: "Old Town Chinatown north of Burnside.", coordinates: [-122.6745, 45.5235] },
+            { name: "Chinatown (Honolulu)", city: "Honolulu", state: "HI", core_location: "Nuuanu Ave & N King St", zip_codes: "96817", note: "Chinatown Historic District near Honolulu Harbor.", coordinates: [-157.8633, 21.3121] },
+            { name: "Chinatown (Chicago)", city: "Chicago", state: "IL", core_location: "Cermak Rd & S Wentworth Ave", zip_codes: "60616", note: "Wentworth Ave corridor and Chinatown Square.", coordinates: [-87.6322, 41.8531] },
+            { name: "Chinatown (Philadelphia)", city: "Philadelphia", state: "PA", core_location: "N 10th St & Arch St", zip_codes: "19107", note: "10th/Arch Friendship Archway area.", coordinates: [-75.1581, 39.9538] },
+            { name: "Chinatown (Boston)", city: "Boston", state: "MA", core_location: "Beach St & Harrison Ave", zip_codes: "02111", note: "Downtown Boston south of Downtown Crossing.", coordinates: [-71.0603, 42.3503] },
+            { name: "Chinatown (Washington, DC)", city: "Washington", state: "DC", core_location: "7th St NW & H St NW", zip_codes: "20001", note: "Gallery Place–Chinatown area.", coordinates: [-77.0220, 38.9022] },
+            { name: "Chinatown (Baltimore) – historic", city: "Baltimore", state: "MD", core_location: "Park Ave & W Mulberry St", zip_codes: "21201", note: "Historic area with ongoing revitalization efforts.", coordinates: [-76.6186, 39.2925] },
+            { name: "Chinatown/Asiatown (Houston)", city: "Houston", state: "TX", core_location: "9889 Bellaire Blvd", zip_codes: "77036; 77072", note: "Bellaire Blvd corridor near Beltway 8.", coordinates: [-95.5583, 29.7025] },
+            { name: "DFW Chinatown (Richardson)", city: "Richardson", state: "TX", core_location: "400 N Greenville Ave", zip_codes: "75081", note: "Richardson Chinatown center.", coordinates: [-96.7118, 32.9515] },
+            { name: "Chinatown Center (Austin)", city: "Austin", state: "TX", core_location: "10901 N Lamar Blvd", zip_codes: "78753", note: "Chinatown Center plaza.", coordinates: [-97.6963, 30.3703] },
+            { name: "Las Vegas Chinatown", city: "Las Vegas", state: "NV", core_location: "4205 Spring Mountain Rd", zip_codes: "89102", note: "Spring Mountain Rd Asian corridor.", coordinates: [-115.1953, 36.1260] },
+            { name: "Seattle Chinatown-International District", city: "Seattle", state: "WA", core_location: "S King St & 8th Ave S", zip_codes: "98104", note: "Historic hub east of downtown.", coordinates: [-122.3241, 47.5950] },
+            { name: "Atlanta Chinatown (Chamblee)", city: "Chamblee (Atlanta)", state: "GA", core_location: "5383 New Peachtree Rd", zip_codes: "30341", note: "Atlanta Chinatown Mall.", coordinates: [-84.2882, 33.8860] },
+            { name: "North Miami Beach Chinatown", city: "North Miami Beach", state: "FL", core_location: "NE 163rd St & NE 16th Ave", zip_codes: "33162", note: "Developing Asian business district on 163rd St.", coordinates: [-80.1650, 25.9290] }
+        ];
+
+        const stateAbbreviations = { 'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD', 'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY', 'District of Columbia': 'DC' };
+        
+        const svg = d3.select("#us-map");
+        const infoContent = d3.select("#info-content");
+
+        const colorScale = d3.scaleOrdinal().domain([1, 2, 4, 3]).range(['#EF4444', '#F97316', '#EAB308', '#22C55E']);
+        const riskLabels = { 1: "Tier 1 - Extreme Risk", 2: "Tier 2 - Significant Risk", 3: "Tier 3 - Low Risk", 4: "Tier 4 - Potential Risk" };
+        const riskColors = { 1: "text-red-500", 2: "text-orange-500", 3: "text-green-500", 4: "text-yellow-500" };
+
+        const chinatownsByState = chinatownData.reduce((acc, c) => {
+            const stateAbbr = c.state;
+            if (!acc[stateAbbr]) {
+                acc[stateAbbr] = [];
+            }
+            acc[stateAbbr].push(c);
+            return acc;
+        }, {});
+        
+        const casesByState = caseData.reduce((acc, c) => {
+            const stateAbbr = c.State;
+            if (!acc[stateAbbr]) {
+                acc[stateAbbr] = [];
+            }
+            acc[stateAbbr].push(c);
+            return acc;
+        }, {});
+
+        function getRiskInfo(stateName) {
+            const abbr = stateAbbreviations[stateName];
+            return (abbr && riskData[abbr]) ? { ...riskData[abbr], name: riskData[abbr].name || stateName } : { level: 2, name: stateName };
+        }
+
+        function updateInfoBar(stateName) {
+            const riskInfo = getRiskInfo(stateName);
+            const stateAbbr = stateAbbreviations[stateName];
+            const chinatowns = chinatownsByState[stateAbbr] || [];
+            const cases = casesByState[stateAbbr] || [];
+
+            let content = `
+                <h2 class="text-2xl font-bold text-slate-900">${riskInfo.name}</h2>
+                <p class="font-semibold ${riskColors[riskInfo.level]}">${riskLabels[riskInfo.level]}</p>
+                <hr class="my-4 border-slate-200">
+            `;
+
+            // "Wall of Shame" Cases Section
+            content += `<h3 class="text-lg font-semibold mb-3 text-slate-800">${cases.length} "Wall of Shame" Case(s)</h3>`;
+            if (cases.length > 0) {
+                content += '<div class="space-y-4">';
+                cases.forEach(c => {
+                    content += `
+                        <div class="info-card p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="font-bold text-slate-800">${c.Store_Name}</p>
+                            <p class="text-sm text-slate-600"><strong>City:</strong> ${c.City}</p>
+                            <p class="text-sm text-slate-500 mt-1 italic">${c.Brief_Description}</p>
+                            <a href="${c.Source_URL_Primary}" target="_blank" rel="noopener noreferrer" class="text-sm text-sky-600 hover:underline mt-2 inline-block">View Source</a>
+                        </div>
+                    `;
+                });
+                content += '</div>';
+            } else {
+                content += `<div class="text-center py-6 text-slate-500">
+                                <p>No "Wall of Shame" cases listed in this state.</p>
+                            </div>`;
+            }
+            
+            content += `<hr class="my-4 border-slate-200">`;
+
+            // Chinatowns Section
+            content += `<h3 class="text-lg font-semibold mb-3 text-slate-800">${chinatowns.length} Major Chinatown(s)</h3>`;
+            if (chinatowns.length > 0) {
+                content += '<div class="space-y-4">';
+                chinatowns.forEach(c => {
+                    content += `
+                        <div class="info-card p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="font-bold text-slate-800">${c.name}</p>
+                            <p class="text-sm text-slate-600"><strong>City:</strong> ${c.city}</p>
+                            <p class="text-sm text-slate-600"><strong>Location:</strong> ${c.core_location}</p>
+                            <p class="text-sm text-slate-600"><strong>ZIPs:</strong> ${c.zip_codes}</p>
+                            <p class="text-sm text-slate-500 mt-1 italic">${c.note}</p>
+                        </div>
+                    `;
+                });
+                content += '</div>';
+            } else {
+                content += `<div class="text-center py-6 text-slate-500">
+                                <p>No major Chinatowns listed in this state.</p>
+                            </div>`;
+            }
+            infoContent.html(content);
+        }
+
+        function resetInfoBar() {
+            infoContent.html(`
+                <div class="flex flex-col items-center justify-center h-full text-center text-slate-500 p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mb-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <h3 class="text-lg font-semibold text-slate-700">State Information</h3>
+                    <p class="text-sm">Hover over a state on the map to view its legal risk and a list of its major Chinatowns.</p>
+                </div>
+            `);
+        }
+
+        async function drawMap() {
+            const width = 800;
+            const height = width * 0.6;
+            svg.attr("viewBox", `0 0 ${width} ${height}`);
+
+            // Variable to keep track of the currently active state element
+            let activeStateElement = null;
+
+            try {
+                const us = await d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json");
+                const states = topojson.feature(us, us.objects.states);
+                const projection = d3.geoAlbersUsa().fitSize([width, height], states);
+                const path = d3.geoPath().projection(projection);
+
+                svg.append("g")
+                    .selectAll("path")
+                    .data(states.features)
+                    .join("path")
+                    .attr("class", "state")
+                    .attr("d", path)
+                    .attr("fill", d => colorScale(getRiskInfo(d.properties.name).level))
+                    .on("mouseover", function(event, d) {
+                        // Remove hover class from the previous state, if there was one
+                        if (activeStateElement) {
+                            d3.select(activeStateElement).classed('state-hover', false);
+                        }
+                        // Set the current element as the active one and add hover class
+                        activeStateElement = this;
+                        d3.select(this).classed('state-hover', true);
+                        // Update the info bar with the new state's data
+                        updateInfoBar(d.properties.name);
+                    });
+
+                svg.append("g")
+                    .selectAll("circle")
+                    .data(chinatownData)
+                    .join("circle")
+                    .attr("class", "chinatown-dot")
+                    .attr("transform", d => `translate(${projection(d.coordinates)})`)
+                    .attr("r", 3)
+                    .attr("fill", "#FFFFFF")
+                    .attr("stroke-width", 1);
+                
+                resetInfoBar();
+
+            } catch (error) {
+                console.error("Error loading or drawing map data:", error);
+            }
+        }
+        
+        drawMap();
+    </script>
+</body>
+</html>
